@@ -61,8 +61,8 @@ export function EvaluationView({ quiz, pass }: { quiz: Item[]; pass: number }) {
         <div>
           <h1>Does the diagnostic name the right rule?</h1>
           <p>
-            {learners.toLocaleString()} simulated students sit the diagnostic: {PER_RULE} for each rule, plus {PER_RULE} who switch between two
-            wrong rules. Each one makes careless slips at the rate you set. Same seed, same numbers, every time.
+            <span data-callout="eval-count">{learners.toLocaleString()} simulated students</span> sit the diagnostic: {PER_RULE} for each rule, plus{' '}
+            {PER_RULE} who switch between two wrong rules. Each one makes careless slips at the rate you set. Same seed, same numbers, every time.
           </p>
         </div>
         <div className="controls">
