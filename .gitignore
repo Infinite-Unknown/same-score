@@ -22,3 +22,6 @@ assets/review/
 assets/MUSIC_LICENSE.md
 recording/
 *.tsbuildinfo
+
+# demo video goes to YouTube (file is over the GitHub size limit)
+assets/demo.mp4
