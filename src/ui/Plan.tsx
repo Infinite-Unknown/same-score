@@ -10,7 +10,7 @@ export function PlanView() {
           ordinary questions. That is how a student can keep a good grade while the misunderstanding underneath survives into the next year.
         </p>
         <p>
-          Each card is a rule documented in research on how students compare decimals. In Same Score each rule is a small program, so the app can
+          Each card is a wrong rule described in published research on how students compare decimals (sources below). In Same Score each rule is a small, simplified program, so the app can
           ask it any question and know exactly what it will answer. That is what makes the quiz X-ray, the repair and the diagnostic possible
           without guessing.
         </p>
@@ -69,12 +69,16 @@ export function PlanView() {
         <div className="panel-head"><h2>Sources for the rules</h2></div>
         <div className="panel-body">
           <ul className="sources">
-            <li>K. Stacey and V. Steinle (1998). Refining the classification of students' interpretations of decimal notation. Hiroshima Journal of Mathematics Education, 6, 49-69.</li>
-            <li>L. B. Resnick, P. Nesher, F. Leonard, M. Magone, S. Omanson and I. Peled (1989). Conceptual bases of arithmetic errors: the case of decimal fractions. Journal for Research in Mathematics Education, 20(1), 8-27.</li>
+            <li>
+              V. Steinle and K. Stacey (1998). The incidence of misconceptions of decimal notation amongst students in Grades 5 to 10. Proceedings of MERGA 21, Gold Coast.
+              It describes all six wrong rules used here: whole number thinking (its string length and numerator focussed thinking), zero makes small, reverse,
+              denominator focussed, reciprocal (same answers as its negative thinking) and money thinking (its truncation to two places).
+            </li>
             <li>
               University of Melbourne, Teaching and Learning about Decimals:{' '}
-              <a href="https://extranet.education.unimelb.edu.au/SME/TNMY/Decimals/Decimals/tests/miscon.htm" target="_blank" rel="noreferrer">misconception descriptions</a>.
+              <a href="https://extranet.education.unimelb.edu.au/SME/TNMY/Decimals/Decimals/tests/miscon.htm" target="_blank" rel="noreferrer">misconception descriptions</a>, with the same rule names.
             </li>
+            <li>The programs here are simplified models of these descriptions, not the original tests.</li>
           </ul>
         </div>
       </section>

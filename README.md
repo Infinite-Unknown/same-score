@@ -6,7 +6,7 @@
 
 Two students both score 10 out of 10 on a decimals quiz. One understands place value. The other believes "the digits after the point are a whole number, so 0.35 beats 0.4", and the quiz never noticed. A grade measures how many answers were right. It does not say which rule produced them.
 
-Same Score is a browser tool for teachers that works on that gap, for one topic: comparing decimals. Wrong rules students really hold (documented in maths education research) are written as small programs. The tool runs a quiz past a simulated student for each rule, shows which wrong rules still pass, repairs the quiz, and runs a short adaptive diagnostic that names the rule a real student is using.
+Same Score is a browser tool for teachers that works on that gap, for one topic: comparing decimals. Six wrong rules, adapted from a published classification of decimal misconceptions (Steinle and Stacey, 1998), are written as small programs. The programs are simplified models of those descriptions. The tool runs a quiz past a simulated student for each rule, shows which wrong rules still pass, repairs the quiz, and runs a short adaptive diagnostic that names the rule a student is using.
 
 ## What it does
 
@@ -53,8 +53,21 @@ React 19, TypeScript, Vite, Vitest, lucide icons, Archivo and Public Sans fonts 
 
 ## Sources
 
-- K. Stacey and V. Steinle (1998). Refining the classification of students' interpretations of decimal notation. Hiroshima Journal of Mathematics Education, 6, 49-69.
-- L. B. Resnick, P. Nesher, F. Leonard, M. Magone, S. Omanson and I. Peled (1989). Conceptual bases of arithmetic errors: the case of decimal fractions. Journal for Research in Mathematics Education, 20(1), 8-27.
+The six wrong rules are adapted from the descriptions in Steinle and Stacey (1998). Rule by rule:
+
+| Rule in the app | Where it comes from |
+|---|---|
+| Whole number thinking | "String length" and "Numerator focussed" thinking (longer is larger) in Steinle and Stacey (1998); "Whole number thinking" on the Melbourne pages |
+| Zero makes small | "Zero makes small thinking" in Steinle and Stacey (1998) |
+| Reverse thinking | "Reverse thinking" in Steinle and Stacey (1998) |
+| Denominator focused | "Denominator focussed thinking" in Steinle and Stacey (1998) |
+| Reciprocal thinking | "Reciprocal thinking" in Steinle and Stacey (1998), which notes that "Negative thinking" gives the same answers on comparison tests |
+| Money thinking | "Truncation thinking (2dp)", from money and length contexts, in Steinle and Stacey (1998); "Money thinking" on the Melbourne pages |
+
+The programs are simplified models of these descriptions, not the original tests.
+
+- V. Steinle and K. Stacey (1998). The incidence of misconceptions of decimal notation amongst students in Grades 5 to 10. In Teaching Mathematics in New Times, Proceedings of the 21st annual conference of the Mathematics Education Research Group of Australasia (MERGA), Gold Coast. [PDF](https://extranet.education.unimelb.edu.au/SME/TNMY/Decimals/Decimals/backinfo/refs/merga98stst.pdf)
+- University of Melbourne, Teaching and Learning about Decimals: [misconception descriptions](https://extranet.education.unimelb.edu.au/SME/TNMY/Decimals/Decimals/tests/miscon.htm).
 
 ## Licence
 
