@@ -84,18 +84,38 @@ export function EvaluationView({ quiz, pass }: { quiz: Item[]; pass: number }) {
         </div>
       </section>
 
-      <div className="runbar" aria-hidden="true">
+      <div className={`runbar${running ? '' : ' done'}`} aria-hidden="true">
         <span style={{ width: `${running ? Math.round((progress ?? 0) * 100) : result ? 100 : 0}%` }} />
       </div>
 
       {!result ? (
-        <section className="panel eval-loading" style={{ gridColumn: '1 / -1' }} aria-busy="true">
-          <p>Running {learners.toLocaleString()} simulated students…</p>
-        </section>
+        <LoadingStats learners={learners} progress={progress ?? 0} />
       ) : (
         <Results r={result} stale={running} />
       )}
     </div>
+  );
+}
+
+function LoadingStats({ learners, progress }: { learners: number; progress: number }) {
+  // same frames as the result, so nothing moves when the numbers land
+  const labels = ['Named the right rule', 'Questions needed', 'Mixed students flagged as "no single rule"'];
+  return (
+    <>
+      {labels.map((l) => (
+        <section key={l} className="panel hero-stat is-loading" aria-hidden="true">
+          <span className="label">{l}</span>
+          <span className="n-skel" />
+          <span className="p-skel" />
+          <span className="p-skel short" />
+        </section>
+      ))}
+      <section className="panel eval-loading" aria-busy="true" role="status">
+        <p>
+          Running {learners.toLocaleString()} simulated students… <b>{Math.round(progress * 100)}%</b>
+        </p>
+      </section>
+    </>
   );
 }
 
@@ -124,7 +144,7 @@ function Results({ r, stale }: { r: EvalResult; stale: boolean }) {
           <h2>Who was diagnosed as what</h2>
           <span className="meta">Rows: the rule the student really holds</span>
         </div>
-        <div className="panel-body matrix-scroll">
+        <div className="panel-body matrix-scroll" onScroll={(e) => { const el = e.currentTarget; el.classList.toggle('at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 2); }}>
           <table className="matrix">
             <thead>
               <tr>

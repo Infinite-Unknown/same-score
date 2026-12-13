@@ -222,10 +222,21 @@ function ReportCard({ x, note }: { x: ReturnType<typeof xray>; note: string | nu
         const before = prev.current.get(id);
         const after = next.get(id)!;
         if (before !== undefined && before !== after) {
-          el.animate([{ transform: `translateY(${before - after}px)` }, { transform: 'translateY(0)' }], {
-            duration: 460,
-            easing: 'cubic-bezier(0.77, 0, 0.175, 1)',
-          });
+          // rows that climb travel over the rows they pass, lifted like a card slid up the stack
+          const climbs = after < before;
+          el.style.zIndex = climbs ? '3' : '2';
+          const lift = climbs ? '0 10px 24px rgba(19,35,58,.16), 0 2px 6px rgba(19,35,58,.10)' : '0 0 0 rgba(19,35,58,0)';
+          const anim = el.animate(
+            [
+              { transform: `translateY(${before - after}px)`, boxShadow: '0 0 0 rgba(19,35,58,0)' },
+              { transform: `translateY(${(before - after) / 2}px)`, boxShadow: lift, offset: 0.5 },
+              { transform: 'translateY(0)', boxShadow: '0 0 0 rgba(19,35,58,0)' },
+            ],
+            { duration: 460, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+          );
+          anim.onfinish = anim.oncancel = () => {
+            el.style.zIndex = '';
+          };
         }
       });
     }

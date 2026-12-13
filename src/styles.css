@@ -639,3 +639,34 @@ main {
   .xray > [data-callout='quiz'] { order: 3; }
   .quiz-item { grid-template-columns: 18px minmax(0, 1fr) minmax(96px, 0.8fr) 32px; padding-left: var(--s4); }
 }
+
+/* ---------- polish pass ---------- */
+/* evaluation: finished bar fades to the hairline track; loading keeps the result's frames */
+.runbar span { transition: width 120ms linear, opacity 480ms var(--ease-out) 240ms; }
+.runbar.done span { opacity: 0; }
+.eval-loading { grid-column: 1 / -1; min-height: 360px; display: flex; align-items: center; justify-content: center; }
+.eval-loading b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.n-skel, .p-skel { display: block; border-radius: var(--r-box); background: linear-gradient(90deg, var(--sheet-2) 0%, var(--rule) 50%, var(--sheet-2) 100%); background-size: 200% 100%; animation: skel 1.2s linear infinite; }
+.n-skel { height: 61px; width: 132px; }
+.p-skel { height: 14px; width: 70%; margin-top: 6px; }
+@keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .n-skel, .p-skel { animation: none; } }
+
+/* panel heads: the note drops under the heading as a whole when it does not fit */
+.panel-head { flex-wrap: wrap; row-gap: var(--s1); }
+.panel-head .meta { white-space: nowrap; }
+
+/* mobile tabs: scroll cue at the edges, tighter tabs */
+@media (max-width: 720px) {
+  .tabs { scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); padding: 0 12px; margin: 0 -16px; width: calc(100% + 32px); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: var(--s3) 10px; font-size: 14px; }
+  .tab::after { left: 10px; right: 10px; }
+  .matrix-scroll { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent 100%); }
+  .matrix-scroll.at-end { -webkit-mask-image: none; mask-image: none; }
+  .matrix th.rowh { white-space: normal; max-width: 96px; font-size: 12px; line-height: 1.2; padding-right: var(--s2); }
+}
+.p-skel.short { width: 45%; margin-top: 0; }
+/* busy labels ("Running", "Repairing") keep the button width, so nothing beside it moves */
+[data-callout='run'] { min-width: 136px; justify-content: center; }
+[data-callout='repair'] { min-width: 152px; justify-content: center; }
