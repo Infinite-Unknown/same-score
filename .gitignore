@@ -21,3 +21,4 @@ assets/storyboard/
 assets/review/
 assets/MUSIC_LICENSE.md
 recording/
+*.tsbuildinfo

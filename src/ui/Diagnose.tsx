@@ -200,7 +200,7 @@ function Lesson({ item, said }: { item: Item; said: Answer }) {
       <div className="lesson-rail" data-callout="lesson-rail">
         <Rail a={item.a} b={item.b} height={44} labels showValues highlight={said1 ?? undefined} />
       </div>
-      <div className="pv-grid" style={{ gridTemplateColumns: `repeat(${cols.length}, 64px)` }} data-callout="pv-grid">
+      <div className="pv-grid" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(64px, auto))` }} data-callout="pv-grid">
         {cols.map((c) => (
           <div key={c} className="h">{c}</div>
         ))}

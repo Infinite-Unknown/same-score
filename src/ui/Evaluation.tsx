@@ -147,7 +147,7 @@ function Results({ r, stale }: { r: EvalResult; stale: boolean }) {
                         key={h}
                         style={{
                           background: v === 0 ? 'var(--sheet-2)' : diag ? `rgba(30,115,86,${0.18 + share * 0.82})` : `rgba(200,67,43,${0.15 + share * 2})`,
-                          color: diag && share > 0.5 ? '#fff' : v === 0 ? 'var(--rule-strong)' : 'var(--ink)',
+                          color: diag && share > 0.5 ? '#fff' : v === 0 ? 'var(--ink-3)' : 'var(--ink)', fontWeight: v === 0 ? 500 : 700,
                           animationDelay: `${ri * 30}ms`,
                         }}
                         title={`${rule.name} diagnosed as ${hypName(h)}: ${v}`}

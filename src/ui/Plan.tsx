@@ -6,6 +6,10 @@ export function PlanView() {
       <section className="plan-top">
         <h1>Seven ways to compare decimals, and only one of them is right.</h1>
         <p>
+          A quiz counts right answers. It cannot see the rule that produced them, and several wrong rules produce right answers on most
+          ordinary questions. That is how a student can keep a good grade while the misunderstanding underneath survives into the next year.
+        </p>
+        <p>
           Each card is a rule documented in research on how students compare decimals. In Same Score each rule is a small program, so the app can
           ask it any question and know exactly what it will answer. That is what makes the quiz X-ray, the repair and the diagnostic possible
           without guessing.
@@ -16,7 +20,7 @@ export function PlanView() {
         {RULES.map((r) => (
           <article key={r.id} className="panel rule-card" data-callout={`card-${r.id}`}>
             <span className={`chip ${r.id === 'expert' ? 'chip-exposed' : r.family === 'Apparent expert' ? 'chip-masked' : 'chip-blind'}`}>{r.family}</span>
-            <h3>{r.name}</h3>
+            <h2 className="rule-name">{r.name}</h2>
             <p className="belief">"{r.belief}"</p>
             <p className="ex">{r.example}</p>
             <p className="why">{r.why}</p>
