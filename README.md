@@ -4,6 +4,8 @@
 
 Live: https://infinite-unknown.github.io/same-score/
 
+Demo video: https://youtu.be/Pi3Oto06bFQ
+
 ![Quiz X-ray: 4 of 6 wrong rules pass this quiz](assets/xray.png)
 
 Two students both score 10 out of 10 on a decimals quiz. One understands place value. The other believes "the digits after the point are a whole number, so 0.35 beats 0.4", and the quiz never noticed. A grade measures how many answers were right. It does not say which rule produced them.
